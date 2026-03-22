@@ -1,0 +1,17 @@
+name: 14 Bot System
+on:
+  schedule:
+    - cron: '*/2 * * * *'
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Send Salam
+      run: |
+        for token in 8315663092:AAGOSoyhk9Bq-RqcuA4bjtw7LyfSFRh87GY 8299455812:AAEvXvgq3vqRaJZ1s8_1TDH1ICRmh8ShAIM 8298275936:AAFQDibFr1XMuTGyCNllKxFEwJm5LTcHa24 8672903755:AAGltT1TH1uRgS8zTrcmeJN65_YnksH2cIU 8617751410:AAH2Q2xygCG4qhomRBFjkd1wp_dlmmVUpMc 8424525126:AAG_q7WXo3CaELcgUz55OxCBsdl6roPxMGY 8711337681:AAFp4E-kvutw85LHYX_odYGslvKmMaDabUU 8734706618:AAFRFrxObAFmxjl_2Zh7PGjuwgWef6Hn2QM 8693891916:AAEOkJlo-7MCMwjKLDopGSPxaFjx13ooNKU 8697754161:AAFgEImjA6yjmngZsWG2wsvZkuWS44sl64k 8721459890:AAG2dhSn6L9sGgIYUf7ti7wo2AJ_MvC01KA 8718987911:AAHD_3GYg6EpP6PEBNvGWV_goY8rgqnRj3o 8798837330:AAENNhYOj7UvTDQZdEVFBKCCFRw-jwhGRTY 8604773669:AAFUC0OrbIeakeJ7HbdOb_KKRDGvKxR-fbU; do
+          for chat in -1003092491361 -1002855352591 -1002646647886; do
+            curl -s -X POST "https://api.telegram.org/bot${token}/sendMessage" -d "chat_id=${chat}&text=Salam"
+          done
+        done
